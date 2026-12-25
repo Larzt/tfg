@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% set home_title = "STRIDE: plataforma IoT modular con ESP32" %}
+{% if page and page.is_homepage %}
+  {% set full_title = home_title %}
+{% elif page and page.title %}
+  {% set full_title = (page.title | striptags) ~ " - " ~ config.site_name %}
+{% else %}
+  {% set full_title = config.site_name %}
+{% endif %}
+
+{% block htmltitle %}
+  <title>{{ full_title }}</title>
+{% endblock %}
+
+{% block extrahead %}
+  {% set description = (page.meta.description if page and page.meta and page.meta.description) or config.site_description %}
+  {% set image = config.site_url ~ "assets/stride-social.jpg" %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="{{ full_title }}">
+  <meta property="og:description" content="{{ description }}">
+  {% if page and page.canonical_url %}
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  {% endif %}
+  <meta property="og:image" content="{{ image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Prototipo de STRIDE encendido, con el menú de programas en la pantalla">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ full_title }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ image }}">
+{% endblock %}

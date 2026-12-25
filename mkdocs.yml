@@ -1,18 +1,25 @@
 site_name: STRIDE
-site_description: Firmware modular ESP32 — TFG STRIDE
-site_url: https://larzt.github.io/stride.iot/
-repo_url: https://github.com/Larzt/stride.iot
-repo_name: Larzt/stride.iot
-edit_uri: edit/main/README.md
+site_description: Dispositivo IoT modular con ESP32 que se reconfigura con scripts, sin volver a programar el firmware.
+site_url: https://larzt.github.io/tfg/
+repo_url: https://github.com/Larzt/tfg
+repo_name: Larzt/tfg
+edit_uri: edit/main/docs/
 
 docs_dir: docs
+exclude_docs: |
+  /overrides/
 
 nav:
   - Inicio: index.md
   - Lenguaje DSL: dsl.md
+  - Arquitectura: arquitectura.md
+  - Estructura del repositorio: estructura.md
+  - Cómo añadir código nuevo: extender.md
+  - Conectividad y archivos: conectividad.md
 
 theme:
   name: material
+  custom_dir: docs/overrides
   language: es
   features:
     - navigation.sections
